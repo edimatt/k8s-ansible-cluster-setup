@@ -11,6 +11,10 @@ plane, joins workers, and installs platform and security components.
 It is a lab environment and portfolio project. It is not presented as a
 production-ready cluster or as a generic reusable Ansible collection.
 
+## Demo
+
+![Kubernetes homelab cluster setup demo](demos/demo.gif)
+
 ## Project status
 
 | Status | Scope |
