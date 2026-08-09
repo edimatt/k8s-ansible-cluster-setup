@@ -408,13 +408,13 @@
   until: cilium_platform_gatewayclass_accepted.stdout == "True"
 
 # Final status.
-- name: Show cilium_platform_nodes
-  ansible.builtin.command: kubectl get cilium_platform_nodes -o wide
+- name: Show nodes
+  ansible.builtin.command: kubectl get nodes -o wide
   register: cilium_platform_nodes
   changed_when: false
 
-- name: Show cilium_platform_pods
-  ansible.builtin.command: kubectl get cilium_platform_pods -A -o wide
+- name: Show pods
+  ansible.builtin.command: kubectl get pods -A -o wide
   register: cilium_platform_pods
   changed_when: false
 
@@ -459,9 +459,9 @@
   register: cilium_platform_httproute_resources
   changed_when: false
 
-- name: Show Hubble Relay cilium_platform_pods
+- name: Show Hubble Relay pods
   ansible.builtin.command: >
-    kubectl -n kube-system get cilium_platform_pods
+    kubectl -n kube-system get pods
     -l k8s-app=hubble-relay
     -o wide
   register: cilium_platform_hubble_relay_pods
