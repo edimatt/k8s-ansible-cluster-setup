@@ -73,7 +73,7 @@ check: lint syntax-check
 # Lint all project YAML and Ansible roles.
 lint:
     yamllint --config-data '{extends: default, rules: {line-length: {max: 200}, truthy: {check-keys: false}}}' site.yaml reset-cluster.yml group_vars/all.yml roles .github/workflows/ansible-ci.yml
-    ansible-lint site.yaml reset-cluster.yml
+    ansible-lint site.yaml reset-cluster.yml roles
 
 # Validate the inventory and playbook syntax.
 syntax-check:

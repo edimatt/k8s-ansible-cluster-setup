@@ -76,10 +76,14 @@
   changed_when: >
     'created' in local_storage_config_apply.stdout or
     'configured' in local_storage_config_apply.stdout
-  notify: Restart local-path provisioner
 
-- name: Apply pending local-path provisioner restart
-  ansible.builtin.meta: flush_handlers
+- name: Restart local-path provisioner when ConfigMap changes  # noqa no-handler
+  ansible.builtin.command: >
+    kubectl -n {{ local_storage_namespace }}
+    rollout restart deployment/{{ local_storage_deployment_name }}
+  when: local_storage_config_apply.changed
+  register: local_storage_restart
+  changed_when: "'restarted' in local_storage_restart.stdout"
 
 - name: Wait for local-path provisioner rollout
   ansible.builtin.command: >

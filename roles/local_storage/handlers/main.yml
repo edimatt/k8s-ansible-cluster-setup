@@ -1,7 +1,0 @@
----
-- name: Restart local-path provisioner
-  ansible.builtin.command: >
-    kubectl -n {{ local_storage_namespace }}
-    rollout restart deployment/{{ local_storage_deployment_name }}
-  register: local_storage_restart
-  changed_when: "'restarted' in local_storage_restart.stdout"

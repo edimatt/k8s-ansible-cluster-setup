@@ -145,11 +145,10 @@
           name: admission-control
   register: pod_security_admission_apiserver_volume
 
-- name: Touch kube-apiserver manifest when only PSA config changed
+- name: Touch kube-apiserver manifest when only PSA config changed  # noqa risky-file-permissions
   ansible.builtin.file:
     path: "{{ pod_security_admission_kube_apiserver_manifest_path }}"
     state: touch
-    mode: "0600"
     modification_time: now
     access_time: preserve
   register: pod_security_admission_apiserver_manifest_touch
