@@ -179,9 +179,8 @@
     enabled: true
     state: started
 
-- name: Check containerd status
-  ansible.builtin.systemd:
-    name: containerd
+- name: Check containerd status  # noqa command-instead-of-module
+  ansible.builtin.command: systemctl is-active containerd
   register: containerd_status
   changed_when: false
 
@@ -206,6 +205,6 @@
 - name: Show containerd status
   ansible.builtin.debug:
     msg:
-      - "containerd: {{ containerd_status.status.ActiveState }}"
+      - "containerd: {{ containerd_status.stdout }}"
       - "crictl: {{ containerd_crictl_installed_version.stdout | default('not checked') }}"
       - "nerdctl: {{ containerd_nerdctl_installed_version.stdout | default('not checked') }}"
