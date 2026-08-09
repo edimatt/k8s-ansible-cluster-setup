@@ -15,16 +15,16 @@ CILIUM_LB_POOL_BLOCKS='[{"start":"192.168.1.100","stop":"192.168.1.109"}]' \
 ```
 
 The addresses must be available and reachable on the node LAN. The same value
-can be passed as `-e cilium_lb_pool_blocks=...` directly to Ansible.
+can be passed as `-e cilium_platform_lb_pool_blocks=...` directly to Ansible.
 
 ## L2 announcements and interface selection
 
 The current role default selects `enp1s0` using
-`cilium_l2_interface_regex: "^enp1s0$"`. Override it when the SSH-ready nodes
+`cilium_platform_l2_interface_regex: "^enp1s0$"`. Override it when the SSH-ready nodes
 use another interface:
 
 ```bash
-ansible-playbook site.yaml -e "cilium_l2_interface_regex=^enp0s1$"
+ansible-playbook site.yaml -e "cilium_platform_l2_interface_regex=^enp0s1$"
 ```
 
 The role prints available interfaces before applying the Cilium L2 policy.

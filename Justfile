@@ -33,7 +33,7 @@ bootstrap *ansible_args:
     fi
 
     exec ansible-playbook site.yaml \
-        -e "{\"cilium_lb_pool_blocks\":${cilium_lb_pool_blocks}}" \
+        -e "{\"cilium_platform_lb_pool_blocks\":${cilium_lb_pool_blocks}}" \
         "$@"
 
 # Reset cluster state after an interactive confirmation.
@@ -70,10 +70,10 @@ reset-force *ansible_args:
 # Run all local static checks.
 check: lint syntax-check
 
-# Lint the top-level Ansible files.
+# Lint all project YAML and Ansible roles.
 lint:
-    yamllint --config-data '{extends: default, rules: {line-length: {max: 200}, truthy: {check-keys: false}}}' site.yaml reset-cluster.yml group_vars/all.yml .github/workflows/ansible-ci.yml
-    ansible-lint --exclude roles site.yaml reset-cluster.yml
+    yamllint --config-data '{extends: default, rules: {line-length: {max: 200}, truthy: {check-keys: false}}}' site.yaml reset-cluster.yml group_vars/all.yml roles .github/workflows/ansible-ci.yml
+    ansible-lint site.yaml reset-cluster.yml
 
 # Validate the inventory and playbook syntax.
 syntax-check:

@@ -1,5 +1,5 @@
 ---
-kubeconfig_path: /etc/kubernetes/admin.conf
+kyverno_kubeconfig_path: /etc/kubernetes/admin.conf
 
 kyverno_namespace: kyverno
 kyverno_release_name: kyverno
@@ -9,4 +9,3 @@ kyverno_chart_ref: kyverno/kyverno
 kyverno_chart_version: ""
 kyverno_lab_policies_path: /tmp/kyverno-cks-lab-policies.yaml
 kyverno_install_lab_policies: true
-

@@ -1,3 +1,3 @@
 ---
-kubeconfig_path: /etc/kubernetes/admin.conf
-node_name: "{{ ansible_facts['hostname'] }}"
+single_node_kubeconfig_path: /etc/kubernetes/admin.conf
+single_node_node_name: "{{ ansible_facts['hostname'] }}"

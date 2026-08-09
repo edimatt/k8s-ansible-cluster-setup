@@ -1,5 +1,5 @@
 ---
-kubeconfig_path: /etc/kubernetes/admin.conf
+monitoring_kubeconfig_path: /etc/kubernetes/admin.conf
 
 monitoring_namespace: monitoring
 monitoring_release_name: kube-prometheus-stack
@@ -9,7 +9,7 @@ monitoring_chart_ref: prometheus-community/kube-prometheus-stack
 monitoring_chart_version: "84.3.0"
 monitoring_helm_timeout: 20m
 
-grafana_admin_password: admin
+monitoring_grafana_admin_password: admin
 
 monitoring_crds:
   - alertmanagerconfigs.monitoring.coreos.com
@@ -34,4 +34,3 @@ monitoring_statefulsets:
 
 monitoring_daemonsets:
   - kube-prometheus-stack-prometheus-node-exporter
-
