@@ -1,5 +1,5 @@
 ---
-kubeconfig_path: /etc/kubernetes/admin.conf
+nginx_ingress_kubeconfig_path: /etc/kubernetes/admin.conf
 
 nginx_ingress_namespace: ingress-nginx
 nginx_ingress_release_name: ingress-nginx
@@ -11,4 +11,3 @@ nginx_ingress_values_path: /tmp/ingress-nginx-values.yml
 nginx_ingress_class_name: nginx
 nginx_ingress_default_class: true
 nginx_ingress_service_type: LoadBalancer
-

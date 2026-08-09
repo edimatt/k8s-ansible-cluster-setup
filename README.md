@@ -174,7 +174,7 @@ host for generating the worker join command.
 Non-secret defaults are intentionally lab-specific:
 
 - Cilium LoadBalancer pool: `192.168.125.80` through `192.168.125.89`
-- Cilium L2 announcement interface: `enp1s0` via `cilium_l2_interface_regex: "^enp1s0$"`
+- Cilium L2 announcement interface: `enp1s0` via `cilium_platform_l2_interface_regex: "^enp1s0$"`
 - kubeadm pod network CIDR: `10.244.0.0/16`
 - control-plane user for the kubeconfig: `edoardo`
 - local-path storage root: `/opt/local-path-provisioner`
@@ -192,7 +192,7 @@ CILIUM_LB_POOL_BLOCKS='[{"start":"192.168.1.100","stop":"192.168.1.109"}]' \
 ```
 
 The pool must be reachable on the node LAN. Override the interface selection
-with `-e cilium_l2_interface_regex='^enp0s1$'` (or the interface used by the
+with `-e cilium_platform_l2_interface_regex='^enp0s1$'` (or the interface used by the
 nodes). Other role defaults can be overridden with Ansible extra vars or
 inventory/group variables.
 
@@ -321,13 +321,11 @@ The play order and host targeting are defined in `site.yaml`.
 
 ### CI and quality gates
 
-- Extend linting coverage to all roles and supporting YAML files.
 - Add a test or disposable-lab gate for the validation contract.
 
-The existing Ansible CI workflow checks the `Justfile`, top-level YAML, Ansible
-syntax and inventory parsing, and runs Ansible lint on the orchestration
-playbooks. A safe Ubuntu preflight smoke test is also available through manual
-workflow dispatch.
+The existing Ansible CI workflow checks the `Justfile`, all project YAML and
+Ansible roles, syntax and inventory parsing. A safe Ubuntu preflight smoke test
+is also available through manual workflow dispatch.
 
 ## Related repository
 

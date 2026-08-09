@@ -81,5 +81,5 @@ cilium status
 ```
 
 Run cluster commands on the control plane with the kubeconfig created for the
-configured `kube_user`, or set `KUBECONFIG=/etc/kubernetes/admin.conf` when
+configured `kubeadm_control_plane_kube_user`, or set `KUBECONFIG=/etc/kubernetes/admin.conf` when
 using root.

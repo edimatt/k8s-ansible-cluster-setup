@@ -1,5 +1,5 @@
 ---
-kubeconfig_path: /etc/kubernetes/admin.conf
+validation_kubeconfig_path: /etc/kubernetes/admin.conf
 
 validation_cilium_lb_smoke_test_enabled: true
 validation_cilium_lb_smoke_test_namespace: cilium-lb-smoke-test
